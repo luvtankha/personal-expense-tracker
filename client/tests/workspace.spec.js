@@ -12,8 +12,8 @@ test('auth, ledger updates, budget, filtered charts, export and retained history
   for(const [type,category,amount,note] of [['INCOME','Salary','5000.50','Payday'],['EXPENSE','Groceries','255.25','Weekly market']]){
     await page.getByRole('button',{name:'Add transaction',exact:true}).click();
     const dialog=page.getByRole('dialog',{name:'Add transaction'});
-    await dialog.getByLabel('Type',{exact:true}).selectOption(type);
-    await dialog.getByLabel('Category',{exact:true}).selectOption(category);
+    await dialog.getByRole('combobox',{name:'Type',exact:true}).selectOption(type);
+    await dialog.getByRole('combobox',{name:'Category',exact:true}).selectOption(category);
     await dialog.getByLabel('Amount (₹)').fill(amount);
     await dialog.getByLabel('Notes').fill(note);
     await dialog.getByRole('button',{name:'Add transaction',exact:true}).click();
