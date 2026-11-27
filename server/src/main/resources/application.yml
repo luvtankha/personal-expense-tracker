@@ -1,0 +1,15 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:7702}
+  forward-headers-strategy: framework
+spring:
+  application.name: ledger
+  data.mongodb.uri: ${MONGODB_URI:mongodb://127.0.0.1:27017/personal_ledger}
+management.endpoints.web.exposure.include: health
+app:
+  jwt-secret: ${JWT_SECRET:}
+  origin: ${APP_ORIGIN:}
+---
+spring.config.activate.on-profile: render
+server.address: 0.0.0.0
+spring.data.mongodb.uri: ${MONGODB_URI}
